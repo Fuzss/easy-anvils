@@ -39,7 +39,6 @@ public class ModAnvilScreen extends AnvilScreen {
                 103,
                 12,
                 AnvilBlockEntity.REPAIR_COMPONENT);
-        this.name.setCanLoseFocus(false);
         this.name.setTextColor(-1);
         this.name.setTextColorUneditable(-1);
         this.name.setInvertHighlightedTextColor(false);
@@ -50,7 +49,7 @@ public class ModAnvilScreen extends AnvilScreen {
         this.addRenderableWidget(this.name);
         this.name.setEditable(this.menu.getSlot(0).hasItem());
         if (EasyAnvils.CONFIG.get(ServerConfig.class).miscellaneous.renamingSupportsFormatting) {
-            this.addRenderableOnly(new FormattingGuideWidget(this.leftPos + this.imageWidth - 7,
+            this.renderables.add(new FormattingGuideWidget(this.leftPos + this.imageWidth - 7,
                     this.topPos + this.titleLabelY,
                     this.font));
         }
@@ -82,7 +81,7 @@ public class ModAnvilScreen extends AnvilScreen {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
         // Copied from the AbstractContainerScreen super method.
         guiGraphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, 0XFF404040, false);
         guiGraphics.text(this.font,
@@ -127,7 +126,9 @@ public class ModAnvilScreen extends AnvilScreen {
         if (dataSlotIndex == 0) {
             this.name.setValue(itemStack.isEmpty() ? "" : ComponentHelper.getAsString(itemStack.getHoverName()));
             this.name.setEditable(!itemStack.isEmpty());
-            this.setFocused(this.name);
+            if (!itemStack.isEmpty() && this.minecraft.getLastInputType().isMouse()) {
+                this.setFocused(this.name);
+            }
         }
     }
 }

@@ -4,7 +4,6 @@ import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ContainerLevelAccess;
@@ -143,7 +142,7 @@ public abstract class VanillaAnvilMenu extends BuiltInAnvilMenu {
                 itemStack2.remove(DataComponents.CUSTOM_NAME);
             }
 
-            int t = i <= 0 ? 0 : (int) Mth.clamp(l + i, 0L, 2147483647L);
+            int t = i <= 0 ? 0 : (int) Math.clamp(l + i, 0L, 2147483647L);
             this.cost.set(t);
             if (i <= 0) {
                 itemStack2 = ItemStack.EMPTY;

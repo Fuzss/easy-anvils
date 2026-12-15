@@ -5,10 +5,10 @@ import fuzs.easyanvils.common.client.gui.screens.inventory.ModAnvilScreen;
 import fuzs.easyanvils.common.client.renderer.blockentity.AnvilRenderer;
 import fuzs.easyanvils.common.handler.BlockConversionHandler;
 import fuzs.easyanvils.common.init.ModRegistry;
+import fuzs.easyanvils.common.init.ModTags;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.BlockEntityRenderersContext;
 import fuzs.puzzleslib.common.api.client.core.v1.context.BlockStateResolverContext;
-import fuzs.puzzleslib.common.api.client.core.v1.context.MenuScreensContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientTagsUpdatedCallback;
 import fuzs.puzzleslib.common.api.client.renderer.v1.model.ModelLoadingHelper;
 import fuzs.puzzleslib.common.api.event.v1.core.EventPhase;
@@ -30,7 +30,7 @@ public class EasyAnvilsClient implements ClientModConstructor {
 
     private static void registerEventHandlers() {
         ClientTagsUpdatedCallback.EVENT.register(EventPhase.FIRST,
-                BlockConversionHandler.onClientTagsUpdated(ModRegistry.UNALTERED_ANVILS_BLOCK_TAG,
+                BlockConversionHandler.onClientTagsUpdated(ModTags.Blocks.UNALTERED_ANVILS_BLOCK_TAG,
                         EasyAnvils.BLOCK_PREDICATE)::accept);
     }
 
@@ -57,12 +57,8 @@ public class EasyAnvilsClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterMenuScreens(MenuScreensContext context) {
-        context.registerMenuScreen(ModRegistry.ANVIL_MENU_TYPE.value(), ModAnvilScreen::new);
-    }
-
-    @Override
-    public void onRegisterBlockEntityRenderers(BlockEntityRenderersContext context) {
-        context.registerBlockEntityRenderer(ModRegistry.ANVIL_BLOCK_ENTITY_TYPE.value(), AnvilRenderer::new);
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.registerMenuScreen(ModRegistry.ANVIL_MENU_TYPE, ModAnvilScreen::new);
+        context.registerBlockEntityRenderer(ModRegistry.ANVIL_BLOCK_ENTITY_TYPE, AnvilRenderer::new);
     }
 }

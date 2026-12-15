@@ -3,7 +3,7 @@ package fuzs.easyanvils.neoforge.init;
 import fuzs.easyanvils.common.EasyAnvils;
 import fuzs.easyanvils.neoforge.world.inventory.NeoForgeAnvilMenu;
 import fuzs.easyanvils.common.world.inventory.ModAnvilMenu;
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import net.minecraft.core.Holder;
 import net.minecraft.world.inventory.MenuType;
 

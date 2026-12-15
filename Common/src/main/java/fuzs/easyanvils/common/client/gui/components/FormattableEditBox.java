@@ -7,10 +7,10 @@ import fuzs.easyanvils.common.util.FormattedStringDecomposer;
 import fuzs.easyanvils.common.util.FormattedStringUtil;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
@@ -125,7 +125,7 @@ public class FormattableEditBox extends EditBox {
 
     @Override
     public int findClickedPositionInText(MouseButtonEvent event) {
-        int positionInText = Mth.clamp(Mth.floor(event.x()) - this.textX, 0, this.getInnerWidth());
+        int positionInText = Math.clamp(Mth.floor(event.x()) - this.textX, 0, this.getInnerWidth());
         return FormattedStringSplitter.plainIndexAtWidth(this.font.getSplitter(),
                 this.value,
                 positionInText,
@@ -133,11 +133,11 @@ public class FormattableEditBox extends EditBox {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         if (this.isVisible()) {
             if (this.isBordered()) {
                 Identifier sprite = SPRITES.get(this.isActive(), this.isFocused());
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+                graphics.blitSprite(GuiPipeline.TEXTURED,
                         sprite,
                         this.getX(),
                         this.getY(),
@@ -155,7 +155,7 @@ public class FormattableEditBox extends EditBox {
             boolean showCursor =
                     this.isFocused() && (Util.getMillis() - this.focusedTime) / 300L % 2L == 0L && cursorOnScreen;
             int drawX = this.textX;
-            int relHighlightPos = Mth.clamp(this.highlightPos - this.displayPos, 0, displayed.length());
+            int relHighlightPos = Math.clamp(this.highlightPos - this.displayPos, 0, displayed.length());
             if (!displayed.isEmpty()) {
                 String half = cursorOnScreen ? displayed.substring(0, relCursorPos) : displayed;
                 FormattedCharSequence charSequence = this.applyFormat(half, this.displayPos);
@@ -254,7 +254,7 @@ public class FormattableEditBox extends EditBox {
                 this.displayPos -= this.displayPos - pos;
             }
 
-            this.displayPos = Mth.clamp(this.displayPos, 0, this.value.length());
+            this.displayPos = Math.clamp(this.displayPos, 0, this.value.length());
         }
     }
 

@@ -14,7 +14,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -290,7 +289,7 @@ public abstract class ModAnvilMenu extends AnvilMenu {
                     newCost = baseRepairCost + allOperationsCost;
                 }
 
-                this.setCost(Mth.clamp(newCost, 0, 2147483647));
+                this.setCost(Math.clamp(newCost, 0, 2147483647));
             }
 
             if (hasRenamedItem && allOperationsCost == renameOperationCost) {

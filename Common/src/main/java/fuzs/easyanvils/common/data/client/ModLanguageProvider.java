@@ -1,7 +1,7 @@
 package fuzs.easyanvils.common.data.client;
 
 import fuzs.easyanvils.common.client.gui.components.FormattingGuideWidget;
-import fuzs.easyanvils.common.init.ModRegistry;
+import fuzs.easyanvils.common.init.ModTags;
 import fuzs.puzzleslib.common.api.client.data.v3.language.AbstractLanguageProvider;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import net.minecraft.ChatFormatting;
@@ -22,7 +22,7 @@ public class ModLanguageProvider extends AbstractLanguageProvider {
             this.add(FormattingGuideWidget.getChatFormattingKey(chatFormatting), chatFormattingName);
         }
 
-        this.add(ModRegistry.UNALTERED_ANVILS_BLOCK_TAG, "Unaltered Anvils");
+        this.add(ModTags.Blocks.UNALTERED_ANVILS_BLOCK_TAG, "Unaltered Anvils");
     }
 
     @Override

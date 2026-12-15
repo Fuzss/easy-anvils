@@ -4,14 +4,13 @@ import com.google.common.collect.Sets;
 import fuzs.easyanvils.common.EasyAnvils;
 import fuzs.easyanvils.common.client.gui.screens.inventory.tooltip.LargeTooltipPositioner;
 import fuzs.easyanvils.common.util.FormattedStringDecomposer;
-import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.TooltipBuilder;
+import fuzs.puzzleslib.common.api.client.gui.v3.tooltip.TooltipBuilder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.gui.screens.inventory.tooltip.BelowOrAboveWidgetTooltipPositioner;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.network.chat.*;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.FormattedCharSink;
@@ -41,17 +40,18 @@ public class FormattingGuideWidget extends AbstractWidget {
         this.active = true;
         this.setMessage(message);
         TooltipBuilder tooltipBuilder = TooltipBuilder.create()
-                .setExtraSpaceAfterFirstLine(false)
-                .setTooltipPositionerFactory((ClientTooltipPositioner clientTooltipPositioner, AbstractWidget abstractWidget) -> {
-                    if (clientTooltipPositioner instanceof BelowOrAboveWidgetTooltipPositioner) {
-                        return new LargeTooltipPositioner(abstractWidget.getRectangle());
+                .extraSpaceAfterTitle(false)
+                .lineProcessor((List<Component> tooltipLines) -> {
+                    return tooltipLines.stream().map(FormattingGuideWidget::getVisualOrder).toList();
+                })
+                .positioner((ScreenRectangle screenRectangle, boolean isKeyboard, boolean besideCursor) -> {
+                    if (isKeyboard) {
+                        return new LargeTooltipPositioner(screenRectangle);
                     } else {
                         return new LargeTooltipPositioner(null);
                     }
-                })
-                .setTooltipLineProcessor((List<? extends FormattedText> tooltipLines) -> {
-                    return tooltipLines.stream().map(FormattingGuideWidget::getVisualOrder).toList();
                 });
+        List<Component> tooltipLines = new ArrayList<>();
         for (ChatFormatting chatFormatting : ChatFormatting.values()) {
             String translationKey = getChatFormattingKey(chatFormatting);
             Component component;
@@ -61,17 +61,17 @@ public class FormattingGuideWidget extends AbstractWidget {
                 component = Component.translatable(translationKey);
             }
 
-            tooltipBuilder.addLines(Component.translatable(CHAT_FORMATTING_FORMAT_KEY,
+            tooltipLines.add(Component.translatable(CHAT_FORMATTING_FORMAT_KEY,
                     chatFormatting.toString(),
                     component));
         }
 
-        tooltipBuilder.build(this);
+        tooltipBuilder.messages(tooltipLines).build(this);
     }
 
     private static FormattedCharSequence getVisualOrder(FormattedText formattedText) {
         return (FormattedCharSink formattedCharSink) -> {
-            return formattedText.visit((Style style, String string) -> {
+            return formattedText.visitUnbounded((Style style, String string) -> {
                 // This is the same iterate method we use for styling anvil & name tag edit box contents which will keep formatting codes intact.
                 // It will apply them to ensuing characters, though, which is not an issue here.
                 // As all components containing formatting codes consist of two characters representing the formatting code.
@@ -97,7 +97,7 @@ public class FormattingGuideWidget extends AbstractWidget {
 
     @Override
     public Component getMessage() {
-        return this.isHoveredOrFocused() ? this.message : this.inactiveMessage;
+        return this.isHighlighted() ? this.message : this.inactiveMessage;
     }
 
     @Override
@@ -107,7 +107,7 @@ public class FormattingGuideWidget extends AbstractWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         Component component = this.getMessage();
         int posX = this.getX() + (this.getWidth() - this.font.width(component)) / 2;
         int posY = this.getY() + (this.getHeight() - 9) / 2;

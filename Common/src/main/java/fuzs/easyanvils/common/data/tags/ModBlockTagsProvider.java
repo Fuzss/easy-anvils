@@ -1,6 +1,6 @@
 package fuzs.easyanvils.common.data.tags;
 
-import fuzs.easyanvils.common.init.ModRegistry;
+import fuzs.easyanvils.common.init.ModTags;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagAppender;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
@@ -22,7 +22,7 @@ public class ModBlockTagsProvider extends AbstractTagsProvider<Block> {
 
     @Override
     public void addTags(HolderLookup.Provider provider) {
-        AbstractTagAppender<Block> tagAppender = this.tag(ModRegistry.UNALTERED_ANVILS_BLOCK_TAG);
+        AbstractTagAppender<Block> tagAppender = this.tag(ModTags.Blocks.UNALTERED_ANVILS_BLOCK_TAG);
         UNALTERED_ANVILS.forEach(tagAppender::addOptional);
     }
 }
